@@ -15,7 +15,7 @@ from app.services.taxonomy import (
 )
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf as fitz
 except ImportError:  # pragma: no cover
     fitz = None
 

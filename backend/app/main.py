@@ -86,7 +86,7 @@ def health():
     return {
         "status": "ok",
         "app": settings.app_name,
-        "embedding_backend": embedding_service.backend_name,
+        "embedding_backend": embedding_service.status_name,
         "sync_interval_hours": settings.sync_interval_hours,
         "scheduler_running": scheduler.running,
     }

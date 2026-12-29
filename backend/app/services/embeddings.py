@@ -31,6 +31,14 @@ class EmbeddingService:
             self._init_model()
         return self._backend_name
 
+    @property
+    def status_name(self) -> str:
+        if not self._initialized:
+            if settings.enable_onnx_embeddings:
+                return f"onnx:{settings.embedding_model} (lazy-ready)"
+            return "local-hash-384"
+        return self._backend_name
+
     def _init_model(self) -> None:
         with self._lock:
             if self._initialized:
